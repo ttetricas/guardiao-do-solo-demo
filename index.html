@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guardião do Solo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?
+  family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="ideal">
+  
+  <main class="card">
+    <h1>Guardião do Solo</h1>
+
+    <img 
+        id="mascote" 
+        src="img/ideal.png" 
+        alt="Mascote do Solo"
+    >
+
+    <div class="valor">
+      Umidade do Solo: 
+      <b><span id="umidade">50</span>%</b>
+    </div>
+
+    <div class="barra">
+      <div class="nivel" id="nivel"></div>
+    </div>
+    <div class="status" id="status">
+      Solo em condições ideais
+    </div>
+
+    <button onclick="simular()">
+      Simular leitura
+    </button>
+
+  </main>
+
+  <script>
+    function simular(){
+      let umidade = Math.floor(Math.random()*100);
+
+      document.getElementById("umidade").innerText = umidade;
+      document.getElementById("nivel").style.width = umidade + "%";
+
+      let mascote = document.getElementById("mascote");
+      let status = document.getElementById("status");
+
+      if(umidade < 30){
+        mascote.src = "img/seco.png";
+        status.innerText = "Solo muito seco";
+        document.body.className = "seco";
+      }
+      else if(umidade < 50){
+        mascote.src = "img/atento.png";
+        status.innerText = "Nível de atenção";
+        document.body.className = "atencao";
+      }
+      else if(umidade < 75){
+        mascote.src = "img/ideal.png";
+        status.innerText = "Condições ideais";
+        document.body.className = "ideal";
+      }
+      else{
+        mascote.src = "img/encharcado.png";
+        status.innerText = "Solo encharcado";
+        document.body.className = "encharcado";
+      }
+    }
+  </script>
+</body>
+</html>
